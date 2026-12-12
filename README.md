@@ -24,7 +24,7 @@ A volatility-regime and risk-modeling framework in Python combining rolling GARC
 
 Evaluates volatility forecasts through risk boundaries and exception testing:
 
-* **Parametric VaR:** Computes daily 95% and 99% parametric Value-at-Risk thresholds from forecasted conditional standard deviations ($\hat{\sigma}_{t+1}$).
+* **Parametric VaR:** Computes daily 95% and 99% parametric Value-at-Risk thresholds from forecasted conditional standard deviations.
 * **Kupiec POF Backtest:** Evaluates exception frequency against theoretical tail probabilities to monitor model calibration during stress periods.
 
 ---
@@ -45,7 +45,7 @@ $$\text{VaR}_{\alpha,t} = \mu_t + z_\alpha \hat{\sigma}_{t+1}$$
 
 $$\text{LR}_{\text{POF}} = -2 \ln \left[ \frac{(1 - p)^{N - x} p^x}{(1 - \hat{p})^{N - x} \hat{p}^x} \right] \sim \chi^2(1)$$
 
-Where $N$ is the total number of backtest observations, $x$ is the number of VaR exceptions, and $p$ is the expected tail failure probability ($1 - \text{confidence level}$).
+Here, `N` is the total number of backtest observations, `x` is the number of VaR exceptions, and `p` is the expected tail failure probability (`1 - confidence level`).
 
 ---
 
@@ -55,17 +55,17 @@ Where $N$ is the total number of backtest observations, $x$ is the number of VaR
 hybrid-volatility-forecasting/
 ├── .github/
 │   └── workflows/
-│       └── ci.yml                  # GitHub Actions automated test workflow
+│       └── ci.yml                   # GitHub Actions automated test workflow
 ├── src/
 │   └── black_litterman_optimizer.py # Portfolio weight & risk module
-├── backtest_engine.py              # Parametric VaR & Kupiec POF backtester
-├── generate_sample_data.py         # Synthetic sample series generator
-├── master_pipeline.py              # End-to-end research pipeline
-├── model_main.py                   # Legacy baseline model script
-├── model_v2.py                     # Rolling-window hybrid volatility model
-├── publish_linkedin.py             # Summary publishing helper
-├── README.md                       # Research framework documentation
-├── repo_auditor.py                 # Static AST analysis governance tool
-├── requirements.txt                # Python dependencies
-├── run_pipeline.py                 # Pipeline runner script
-└── stress_test_simulation.py       # Scenario & stress-test simulation
+├── backtest_engine.py               # Parametric VaR & Kupiec POF backtester
+├── generate_sample_data.py          # Synthetic sample series generator
+├── master_pipeline.py               # End-to-end research pipeline
+├── model_main.py                    # Legacy baseline model script
+├── model_v2.py                      # Rolling-window hybrid volatility model
+├── publish_linkedin.py              # Summary publishing helper
+├── README.md                        # Research framework documentation
+├── repo_auditor.py                  # Static AST analysis governance tool
+├── requirements.txt                 # Python dependencies
+├── run_pipeline.py                  # Pipeline runner script
+└── stress_test_simulation.py        # Scenario & stress-test simulation
